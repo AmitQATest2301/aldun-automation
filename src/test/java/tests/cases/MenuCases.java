@@ -494,7 +494,7 @@ public class MenuCases extends SessionTest {
     public void dateRangePickerOpens() {
         openFromMenu("Reports", "/staff/reports");
         String before = screen.getPageText();
-        screen.clickAria("Date range");
+        screen.clickButtonWithText("Select date range");
         WaitUtils.pause(1500);
         assertFalse(screen.getPageText().equals(before), "Nothing opened after clicking 'Select date range'");
         screen.pressEscape();

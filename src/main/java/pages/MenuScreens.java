@@ -26,7 +26,7 @@ import utils.WaitUtils;
  *       Search [data-testid=master-search-submit] disabled while empty.</li>
  *   <li>Performance: /staff/performance, Today / This month, MY PROGRESS, HOSPITAL PROGRESS, Show incentive.</li>
  *   <li>Leaderboard: /staff/leaderboard, Today / This month, "N discharges of M target" and "NN%".</li>
- *   <li>Reports: /staff/reports, Report = Interaction Report, Date range, Generate Report disabled
+ *   <li>Reports: /staff/reports, Report = Interaction Report, Hospital, "Date Of Creation" (Select date range; added 2026-10-19), Generate Report disabled
  *       until a date range is chosen, Requested reports with "Ready" and Download report buttons.</li>
  *   <li>Report Issue: /staff/report-issue, Raised by me / To do / Validating / Completed, Search by title,
  *       rows report-issue-row-&lt;id&gt;, "Report a new issue". The menu badge clears once it is opened.</li>
@@ -150,6 +150,14 @@ public class MenuScreens extends BasePage {
         LOG.info("Clicking tab '{}'", label);
         tabs.get(tabs.size() - 1).click();
         WaitUtils.pause(ConfigReader.getInt("stepDelayMs"));
+    }
+
+    /** Clicks the button that shows this exact text, e.g. the "Select date range" field. */
+    public void clickButtonWithText(String text) {
+        By button = By.xpath("(//*[normalize-space(text())='" + text + "'])[last()]"
+                + "/ancestor-or-self::*[self::button or @role='button'][1]");
+        LOG.info("Clicking '{}'", text);
+        click(button);
     }
 
     public void pressEscape() {

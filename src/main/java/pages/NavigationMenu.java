@@ -148,7 +148,21 @@ public class NavigationMenu extends BasePage {
     /** Clicks the X ("Close menu") and returns true once the menu has closed. */
     public boolean close() {
         LOG.info("Closing the menu");
-        click(By.xpath("//*[@aria-label='Close menu']"));
+        // Seen 2026-10-19: a panel on the home screen can briefly cover the X and take the click,
+        // so retry a few times instead of failing on the first intercepted click.
+        By closeButton = By.xpath("//*[@aria-label='Close menu']");
+        for (int attempt = 1; ; attempt++) {
+            try {
+                click(closeButton);
+                break;
+            } catch (org.openqa.selenium.ElementClickInterceptedException e) {
+                if (attempt == 3) {
+                    throw e;
+                }
+                LOG.warn("Close menu click was blocked by another element - retrying");
+                WaitUtils.pause(1000);
+            }
+        }
         try {
             return wait.waitForInvisible(logOutButton);
         } catch (TimeoutException e) {
